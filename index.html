@@ -38,6 +38,7 @@
   --mat:light-dark(#EEF5F0,#122019);
   --mat-line:light-dark(#BFD9C8,#2C4A39);
   --mat-ink:var(--ink);
+  --viz:light-dark(#0B7A47,#2BB46C);
   --ring:light-dark(#0B7A47,#4ADE80);
   --r-sm:8px;--r-md:10px;--r-lg:14px;
   --card-b:1px solid var(--line);--sh:none;
@@ -206,6 +207,57 @@ tbody tr:nth-child(-n+3) .rk{color:var(--accent)}
 .gl .sc2{font:var(--h-weight) 22px var(--font-h);white-space:nowrap}
 .gl .d{grid-column:1/-1;font-size:13px;color:var(--ink-2);line-height:1.6}
 
+/* stats: one green for every amount; text stays in the normal text colours */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border-radius:999px;font-size:14px;padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.st-top{display:grid;gap:16px;margin-bottom:16px}
+.st-court{display:grid;padding:0 20px;border-radius:var(--r-lg)}
+.st-court .hf{padding:20px 0;font-size:15px;line-height:1.3}
+.st-court .hf b{display:block;font:var(--h-weight) 52px/1.05 var(--font-h);letter-spacing:-.03em}
+.st-court .net{margin:0 -10px}
+.st-top .big{grid-template-columns:repeat(2,minmax(0,1fr))}
+.st-top .big div{background:var(--surface);border:var(--card-b);padding:14px 16px;font-size:14px;line-height:1.35}
+.st-top .big b{font-size:28px;font-variant-numeric:normal;margin-bottom:4px}
+@media(min-width:760px){.st-top{grid-template-columns:300px minmax(0,1fr)}.st-top .big{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.st-grid{display:grid;gap:16px}
+@media(min-width:900px){.st-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.st-tall{grid-row:span 2}.st-tall .lb{gap:15px}.st-rec{grid-column:1/-1}.st-rec .mini{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+.st-grid .panel{align-content:start}
+.st-grid .panel>p{margin:-6px 0 4px}
+.cht{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cht .y{position:relative;min-width:3ch;margin-top:14px}
+.cht .y span{position:absolute;right:0;transform:translateY(50%);line-height:1}
+.cht .y::after{content:attr(data-w);visibility:hidden}
+.plot{position:relative;height:170px;margin-top:14px;display:flex}
+.plot>i{position:absolute;left:0;right:0;height:1px;background:var(--line)}
+.plot>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.plot .c{flex:1;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 1px}
+.plot .c u{display:block;width:100%;max-width:24px;background:var(--viz);border-radius:4px 4px 0 0}
+.plot .c em{position:absolute;left:50%;transform:translate(-50%,-4px);font-style:normal;font-weight:600;color:var(--ink);line-height:1}
+.plot .c .dot{position:absolute;left:50%;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:var(--viz);box-shadow:0 0 0 2px var(--surface);opacity:0}
+.plot .c.end .dot{opacity:1}
+@media(hover:hover){.plot .c:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}.plot .c:hover .dot{opacity:1}}
+.cht .x{grid-column:2;display:flex;height:20px;padding-top:6px}
+.cht .x span{flex:1;display:flex;justify-content:center;white-space:nowrap;line-height:1.2}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lb li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;font-size:15px;line-height:1.25}
+.lb b{font-weight:600;font-variant-numeric:tabular-nums}
+.lb i{grid-column:1/-1;height:8px;border-radius:0 4px 4px 0;background:var(--viz);min-width:3px}
+.heat{display:grid;gap:2px;font-size:12px;color:var(--ink-2);align-items:center}
+.heat u{display:block;height:34px;border-radius:4px;background:color-mix(in srgb,var(--viz) var(--v),var(--surface-2))}
+.heat span{text-align:center;white-space:nowrap}.heat .dy{text-align:left;padding-right:8px}
+.key{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--ink-2)}
+.key u{width:18px;height:10px;border-radius:2px;background:color-mix(in srgb,var(--viz) var(--v),var(--surface-2))}
+.key span{margin:0 6px 0 0}.key u+span{margin:0 0 0 6px}
+.mini small{display:block;font-size:13px;color:var(--ink-2);font-weight:450}
+.mini li>b{flex:none;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st-grid details{font-size:14px;color:var(--ink-2)}
+.st-grid summary{cursor:pointer;min-height:44px;display:flex;align-items:center;width:fit-content;font-weight:550}
+.st-grid details>div{max-height:260px;overflow:auto}
+.st-grid details th,.st-grid details td{padding:7px 8px}.st-grid details tr{cursor:default}
+#tip{position:fixed;z-index:40;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:var(--r-sm);padding:7px 10px;font-size:13px;line-height:1.3;width:max-content;max-width:240px;box-shadow:0 6px 18px rgb(0 0 0/.18)}
+#tip b{display:block;font-weight:600;font-size:14px}
+
 /* setup */
 .setup{display:grid;gap:16px;max-width:780px}
 fieldset{margin:0;padding:16px;display:grid;gap:10px}
@@ -226,7 +278,8 @@ footer a{color:var(--ink);font-weight:550}
 <body class="ro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-courts" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
-  <symbol id="i-ladder" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-ladder" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M6 2h12v7a6 6 0 0 1-12 0z"/><path d="M12 15v6"/><path d="M8 21h8"/></symbol>
   <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
@@ -269,6 +322,7 @@ footer a{color:var(--ink);font-weight:550}
   <div class="wrap">
     <button data-tab="session" role="tab" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-courts"/></svg>Session</button>
     <button data-tab="players" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-ladder"/></svg>Ladder</button>
+    <button data-tab="stats" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Stats</button>
     <button data-tab="history" role="tab" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>Results</button>
     <button data-tab="setup" role="tab" aria-selected="false" class="ed"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Setup</button>
   </div>
@@ -319,6 +373,12 @@ footer a{color:var(--ink);font-weight:550}
   </div>
 </main>
 
+<main id="tab-stats" class="wrap sec hide">
+  <div class="sec-h"><h2>Club stats</h2><span class="mute small" id="stNote" role="status"></span></div>
+  <div class="seg" id="stPeriod" role="group" aria-label="Period" style="margin-bottom:16px"></div>
+  <div id="stats"></div>
+</main>
+
 <main id="tab-history" class="wrap sec hide">
   <div class="sec-h"><h2>Results</h2><span class="mute small">Winners first, with each player’s rating change</span></div>
   <ul class="gl" id="games"></ul>
@@ -358,6 +418,7 @@ footer a{color:var(--ink);font-weight:550}
 </main>
 
 <footer>Questions or suggestions: <a href="mailto:smartlj@icloud.com">smartlj@icloud.com</a></footer>
+<div id="tip" class="hide" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <!-- Database library: this site's own copy first (supabase.js beside this page), the public CDN as a fallback -->
@@ -526,7 +587,7 @@ function undo(id){const g=games.find(x=>x.id===id);if(!g)return;const cur=g.t>=S
 /* ---------- render ---------- */
 function render(){
   if(!canEdit&&tab==='setup')tab='session';
-  document.body.classList.toggle('ro',!canEdit);['session','players','history','setup'].forEach(t=>document.body.classList.toggle('t-'+t,t===tab));
+  document.body.classList.toggle('ro',!canEdit);['session','players','stats','history','setup'].forEach(t=>document.body.classList.toggle('t-'+t,t===tab));
   $('#authLbl').textContent=canEdit?'Sign out':'Organiser sign in';$('#authIc').setAttribute('href',canEdit?'#i-out':'#i-in');$('#authBtn').setAttribute('aria-label',canEdit?'Sign out':'Organiser sign in');$('#authBtn').classList.toggle('hide',LOCAL);
   const ae=document.activeElement,keep=ae&&ae.classList&&ae.classList.contains('sc')?[ae.dataset.c,ae.dataset.s]:null,keepQ=!!(ae&&ae.classList&&ae.classList.contains('swq'));
   const ps=Object.values(S.players),oc=onCourt(),q=queue();
@@ -536,6 +597,7 @@ function render(){
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
   if(tab==='session'){renderCourts();renderQueue(q);if(canEdit)renderCheckin()}
   if(tab==='players')renderLadder();
+  if(tab==='stats')renderStats();
   if(tab==='history')renderGames();
   if(tab==='setup')renderSetup();
   if(keep){const el=document.querySelector(`.sc[data-c="${keep[0]}"][data-s="${keep[1]}"]`);if(el)el.focus()}
@@ -597,6 +659,131 @@ function renderGames(){
     :'<li class="mute">No games recorded yet.</li>'}
 function renderSetup(){$('#depth').value=depthOf();$('#maxGap').value=gapOf();$('#kStd').value=S.settings.k;$('#kNew').value=S.settings.kNew;$('#nNew').value=S.settings.newGames}
 
+/* ---------- club stats ----------
+   Uses no extra database allowance: recent results are already on the device, and older ones come from the daily
+   backup file on GitHub, fetched only when Stats is opened and only if this device doesn't hold every result.
+   shortcut: downloads the whole backup (about 0.3 KB a game before compression); split it by season past ~20,000 games.
+   If the repository is made private this file can't be read, and Stats covers the results on the device instead. */
+const ARCHIVE='https://raw.githubusercontent.com/smartbadminton/smart-badminton/backups/latest.json';
+let old=[],oldSt='',stP='all',stM='games',stKey='';
+const haveAll=()=>gCount>0&&games.length>=gCount;
+async function loadArchive(){if(oldSt||!gCount||haveAll())return;oldSt='loading';
+  try{const r=await fetch(ARCHIVE);if(!r.ok)throw 0;const o=await r.json();old=o.games.filter(g=>g&&g.id&&Array.isArray(g.w)&&Array.isArray(g.l));oldSt='ok'}catch(e){oldSt='fail';setTimeout(()=>{oldSt=''},60000)}
+  render()}
+/* Newest first. The device's own copy wins for the period it covers, so undone results don't come back. */
+function allGames(){if(haveAll()||!games.length)return games;const t0=games[games.length-1].t,have=new Set(games.map(g=>g.id));return games.concat(old.filter(g=>g.t<=t0&&!have.has(g.id)))}
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const day=(t,o)=>new Date(t).toLocaleDateString('en-GB',o||{day:'numeric',month:'short'});
+const dayStart=t=>new Date(t).setHours(0,0,0,0);
+const plural=(n,w)=>fmt(n)+' '+w+(n===1?'':'s');
+
+function calcStats(all){
+  /* Ratings as they were before each game: start from today's and step back through every result. */
+  const cur={},gap=new Map();
+  for(const g of all){const b=ids=>ids.reduce((s,id)=>{const r=(cur[id]??(P(id)?P(id).r:NaN))-((g.d&&g.d[id])||0);cur[id]=r;return s+r},0)/ids.length;gap.set(g,b(g.l)-b(g.w))}
+  const last=all.length?dayStart(all[0].t):0,from=stP==='last'?last:stP==='30'?Date.now()-30*864e5:0;
+  const gs=all.filter(g=>g.t>=from).reverse(),pl={},pairs={},opp={},days=new Map(),heat={},courts={},scores={};
+  const st={gs,pl,pairs,opp,days,heat,courts,pts:0,close:0,fav:0,rated:0,margins:[0,0,0,0,0,0]};
+  const top={};const best=(k,v,g,x)=>{if(!top[k]||v>top[k].v)top[k]={v,g,x}};
+  for(const g of gs){const ws=+g.ws||0,ls=+g.ls||0,m=ws-ls,dt=new Date(g.t),ds=dayStart(g.t),up=gap.get(g);
+    st.pts+=ws+ls;if(m<=2)st.close++;st.margins[Math.min(5,Math.floor((m-1)/2))]++;
+    if(isFinite(up)&&up!==0){st.rated++;if(up<0)st.fav++;else best('upset',up,g)}
+    best('long',ws+ls,g);best('win',m,g);
+    const sc=ws+'-'+ls;scores[sc]=(scores[sc]||0)+1;courts[g.court]=(courts[g.court]||0)+1;
+    const hk=dt.getDay()+'|'+dt.getHours();heat[hk]=(heat[hk]||0)+1;
+    if(!days.has(ds))days.set(ds,{n:0,pts:0,who:{}});const D=days.get(ds);D.n++;D.pts+=ws+ls;
+    [[g.w,g.wn,1],[g.l,g.ln,0]].forEach(([ids,names,won])=>{ids.forEach((id,i)=>{
+        const p=pl[id]||(pl[id]={n:P(id)?P(id).name:(names&&names[i])||'(removed)',g:0,w:0,pts:0,up:0,run:0,best:0,met:new Set()});
+        p.g++;p.pts+=won?ws:ls;const dv=(g.d&&g.d[id])||0;p.up+=dv;if(won){p.w++;p.run++;if(p.run>p.best)p.best=p.run;best('jump',dv,g,id)}else p.run=0;
+        [...g.w,...g.l].forEach(x=>x!==id&&p.met.add(x));D.who[id]=(D.who[id]||0)+1});
+      if(ids.length===2){const k=pk(...ids),q=pairs[k]||(pairs[k]={ids,w:0,l:0});won?q.w++:q.l++}});
+    for(const a of g.w)for(const b of g.l){const k=pk(a,b),q=opp[k]||(opp[k]={ids:a<b?[a,b]:[b,a],s:{}});q.s[a]=(q.s[a]||0)+1}}
+  st.top=top;st.score=Object.entries(scores).sort((a,b)=>b[1]-a[1])[0];
+  return st}
+
+/* Chart pieces. Rows are {l: axis label, f: full label, v: value, t: readout}. */
+function scale(rows){const m=Math.max(1,...rows.map(r=>r.v)),raw=m/4,p=10**Math.floor(Math.log10(raw)),s=Math.max(1,[1,2,5,10].map(x=>x*p).find(x=>x>=raw)),top=Math.ceil(m/s)*s,t=[];for(let i=0;i<=top;i+=s)t.push(i);return{top,t}}
+function chart(rows,label,line){const {top,t}=scale(rows),n=rows.length,step=Math.ceil(n/7),pc=v=>(v/top*100).toFixed(2),mx=rows.reduce((b,r,i)=>r.v>rows[b].v?i:b,0);
+  const pts=rows.map((r,i)=>((i+.5)/n*100).toFixed(2)+' '+(100-pc(r.v)).toFixed(2));
+  return `<div class="cht" role="img" aria-label="${esc(label)}. Highest: ${esc(rows[mx].f)}, ${fmt(rows[mx].v)}."><div class="y" data-w="${fmt(top)}">${t.map(v=>`<span style="bottom:${pc(v)}%">${fmt(v)}</span>`).join('')}</div>
+    <div class="plot">${t.map(v=>`<i style="bottom:${pc(v)}%"></i>`).join('')}${line?`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts[0].split(' ')[0]} 100L${pts.join('L')}L${pts[n-1].split(' ')[0]} 100z" fill="var(--viz)" opacity=".1"/><path d="M${pts.join('L')}" fill="none" stroke="var(--viz)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`:''}
+    ${rows.map((r,i)=>`<div class="c${line&&i===n-1?' end':''}" data-tip="${esc(r.t+'|'+r.f)}">${line?`<span class="dot" style="bottom:${pc(r.v)}%"></span>`:`<u style="height:${pc(r.v)}%"></u>`}${i===mx?`<em style="bottom:${pc(r.v)}%">${fmt(r.v)}</em>`:''}</div>`).join('')}</div>
+    <div class="x" aria-hidden="true">${rows.map((r,i)=>`<span>${i%step===0?esc(r.l):''}</span>`).join('')}</div></div>`}
+const asTable=(id,head,rows)=>`<details data-k="${id}"><summary>Show as a table</summary><div><table><thead><tr>${head.map((h,i)=>`<th${i?' class="r"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="r"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+const block=(h,sub,body,cls='')=>`<section class="card panel ${cls}"><h3>${h}</h3><p class="mute small">${sub}</p>${body}</section>`;
+
+/* One column per session; per week, then per month, as history grows. Quiet weeks stay on the axis as gaps. */
+function trend(days){const ds=[...days.keys()],one=(f,k)=>{const m=new Map();
+    if(f)for(let d=new Date(f(ds[0]));+d<=ds[ds.length-1];k==='week'?d.setDate(d.getDate()+7):d.setMonth(d.getMonth()+1))m.set(+d,[]);
+    ds.forEach(d=>{const b=f?f(d):d;m.set(b,(m.get(b)||[]).concat(days.get(d)))});return m};
+  let k='session',m=one();
+  if(m.size>24){k='week';m=one(t=>{const d=new Date(t);return d.setDate(d.getDate()-(d.getDay()+6)%7)},k)}
+  if(m.size>26){k='month';m=one(t=>new Date(t).setDate(1),k)}
+  const rows=[...m].slice(-24).map(([t,a])=>({t,l:k==='month'?day(t,{month:'short'}):day(t),f:k==='week'?'Week of '+day(t):k==='month'?day(t,{month:'long',year:'numeric'}):day(t,{weekday:'long',day:'numeric',month:'long'}),
+    g:a.reduce((s,d)=>s+d.n,0),pts:a.reduce((s,d)=>s+d.pts,0),p:a.length?Math.round(a.reduce((s,d)=>s+Object.keys(d.who).length,0)/a.length):0}));
+  return{k,rows}}
+
+const METRICS={games:['Games','Most games played'],wins:['Wins','Most games won'],rate:['Win rate',''],up:['Rating gained','Biggest climb in rating'],run:['Win streak','Most wins in a row'],pts:['Points','Most points scored by their side'],met:['People met','Most different people played with or against']};
+function leaders(pl){const a=Object.values(pl),min=Math.max(3,Math.min(10,Math.ceil(Math.max(...a.map(p=>p.g))/3)));
+  const val={games:p=>p.g,wins:p=>p.w,rate:p=>p.g>=min?p.w/p.g*100:0,up:p=>p.up,run:p=>p.best,pts:p=>p.pts,met:p=>p.met.size}[stM];
+  const show=v=>stM==='rate'?Math.round(v)+'%':stM==='up'?'+'+v.toFixed(0):fmt(v);
+  const r=a.map(p=>[p,val(p)]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]||y[0].g-x[0].g||x[0].n.localeCompare(y[0].n)).slice(0,10),mx=stM==='rate'?100:r.length?r[0][1]:1;
+  return block('Leaderboard',stM==='rate'?`Best win rate, at least ${min} games`:METRICS[stM][1],
+    `<div class="seg" role="group" aria-label="Leaderboard by">${Object.keys(METRICS).map(k=>`<button data-act="stM" data-v="${k}" aria-pressed="${k===stM}">${METRICS[k][0]}</button>`).join('')}</div>
+    <ol class="lb">${r.map(([p,v])=>`<li><span>${esc(p.n)}</span><b>${show(v)}</b><i style="width:${(v/mx*100).toFixed(1)}%"></i></li>`).join('')||'<li class="mute">Not enough games yet.</li>'}</ol>`,'st-tall')}
+
+function renderStats(){
+  loadArchive();const all=allGames();
+  const key=[stP,stM,all.length,all[0]&&all[0].id,oldSt,gCount,remoteRev].join();if(key===stKey)return;stKey=key;
+  $('#stNote').textContent=oldSt==='loading'?'Loading older results…':all.length<gCount?`Based on ${fmt(all.length)} of ${fmt(gCount)} results`+(oldSt==='fail'?' (older ones couldn’t be loaded)':''):all.length?'Since '+day(all[all.length-1].t,{day:'numeric',month:'long',year:'numeric'}):'';
+  const s=calcStats(all),n=s.gs.length,box=$('#stats'),open=[...box.querySelectorAll('details[open]')].map(d=>d.dataset.k),ae=document.activeElement,foc=ae&&ae.closest&&ae.closest('#tab-stats [data-act]')?`#tab-stats [data-act="${ae.dataset.act}"][data-v="${ae.dataset.v}"]`:'';
+  $('#stPeriod').innerHTML=[['all','All time'],['30','Last 30 days'],['last','Last session']].map(([v,l])=>`<button data-act="stP" data-v="${v}" aria-pressed="${v===stP}">${l}</button>`).join('');
+  if(!n){box.innerHTML=`<div class="card panel mute">${all.length?'No games in the last 30 days.':'No games yet. Stats appear after the first result.'}</div>`;return}
+  const ids=Object.keys(s.pl),name=id=>s.pl[id].n,both=a=>esc(a.map(name).join(' & ')),vs=g=>both(g.w)+' beat '+both(g.l),pct=(a,b)=>b?Math.round(a/b*100)+'%':'-',single=s.days.size===1;
+  const tiles=[[ids.length,'players'],single?[Object.keys(s.courts).length,'courts used']:[s.days.size,'sessions'],[(s.pts/n).toFixed(1),'points a game'],[pct(s.close,n),'of games won by 1 or 2 points'],[pct(s.fav,s.rated),'won by the higher-rated pair'],[fmt(Object.keys(s.pairs).length),'different partnerships']];
+
+  const {k,rows}=trend(s.days),trends=single?'':block('Games per '+k,`${plural(s.days.size,'session')}, ${fmt(n/s.days.size)} games each on average`,
+      chart(rows.map(r=>({...r,v:r.g,t:plural(r.g,'game')+', '+fmt(r.pts)+' points'})),'Games per '+k)+asTable('g',['When','Games','Points'],rows.map(r=>[r.f,r.g,fmt(r.pts)])))
+    +block('Turnout',k==='session'?'Players who got a game, each session':`Average players per session, by ${k}`,
+      chart(rows.map(r=>({...r,v:r.p,t:plural(r.p,'player')})),'Players per session',true)+asTable('p',['When','Players'],rows.map(r=>[r.f,r.p])));
+
+  const M=['1-2','3-4','5-6','7-8','9-10','11+'],mr=s.margins.map((v,i)=>({l:M[i],f:'Won by '+M[i]+' points',v,t:plural(v,'game')+' ('+pct(v,n)+')'}));
+  const rt=ids.filter(P).map(R),lo=Math.floor(Math.min(...rt)/100),bins=Array(rt.length?Math.floor(Math.max(...rt)/100)-lo+1:0).fill(0);rt.forEach(r=>bins[Math.floor(r/100)-lo]++);
+  const br=bins.map((v,i)=>({l:String((lo+i)*100),f:`Rated ${(lo+i)*100} to ${(lo+i)*100+99}`,v,t:plural(v,'player')}));
+  const nc=Math.max(...Object.keys(s.courts)),cr=Array.from({length:nc},(_,i)=>({l:String(i+1),f:'Court '+(i+1),v:s.courts[i+1]||0})).map(r=>({...r,t:plural(r.v,'game')}));
+
+  const hk=Object.keys(s.heat).map(x=>x.split('|').map(Number)),dy=[1,2,3,4,5,6,0].filter(d=>hk.some(x=>x[0]===d)),h0=Math.min(...hk.map(x=>x[1])),hn=Math.max(...hk.map(x=>x[1]))-h0+1,hrs=Array.from({length:hn},(_,i)=>h0+i),mxh=Math.max(...Object.values(s.heat));
+  const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],hr=h=>(h%12||12)+(h<12?'am':'pm'),hot=Object.keys(s.heat).find(x=>s.heat[x]===mxh).split('|');
+  const heat=`<div class="heat" role="img" aria-label="Games by day and hour. Busiest: ${DN[hot[0]]} ${hr(+hot[1])}, ${plural(mxh,'game')}." style="grid-template-columns:auto repeat(${hn},minmax(0,64px))"><span></span>${hrs.map((h,i)=>`<span>${i%Math.ceil(hn/7)?'':hr(h)}</span>`).join('')}
+    ${dy.map(d=>`<span class="dy">${DN[d].slice(0,3)}</span>`+hrs.map(h=>{const v=s.heat[d+'|'+h]||0;return `<u style="--v:${v?Math.round(15+v/mxh*85):0}%" data-tip="${plural(v,'game')}|${DN[d]}, ${hr(h)} to ${hr(h+1)}"></u>`}).join('')).join('')}</div>
+    <div class="key" aria-hidden="true"><span>Fewer</span>${[15,36,58,79,100].map(v=>`<u style="--v:${v}%"></u>`).join('')}<span>More</span></div>`;
+
+  const prs=Object.values(s.pairs).filter(p=>p.w+p.l>1&&p.w>p.l).sort((a,b)=>(b.w-b.l)-(a.w-a.l)||b.w-a.w).slice(0,5);
+  const riv=Object.values(s.opp).map(o=>{const [a,b]=o.ids,x=o.s[a]||0,y=o.s[b]||0;return x>=y?{a,b,x,y}:{a:b,b:a,x:y,y:x}}).filter(o=>o.x+o.y>1).sort((a,b)=>(b.x+b.y)-(a.x+a.y)||(a.x-a.y)-(b.x-b.y)).slice(0,5);
+  const list=(a,none)=>`<ul class="mini">${a.map(([l,v,d])=>`<li><span>${l}${d?`<small>${d}</small>`:''}</span><b>${v}</b></li>`).join('')||`<li class="mute">${none}</li>`}</ul>`;
+
+  const T=s.top,on=g=>', '+day(g.t),sc=g=>g.ws+'-'+g.ls,rec=[];
+  rec.push(['Longest game',sc(T.long.g),vs(T.long.g)+on(T.long.g)],['Biggest win',sc(T.win.g),vs(T.win.g)+on(T.win.g)]);
+  if(T.upset)rec.push(['Biggest upset',sc(T.upset.g),vs(T.upset.g)+`, rated ${fmt(T.upset.v)} higher`+on(T.upset.g)]);
+  if(T.jump&&T.jump.v>0)rec.push(['Biggest rating jump','+'+T.jump.v.toFixed(1),esc(name(T.jump.x))+on(T.jump.g)]);
+  const run=ids.reduce((b,i)=>s.pl[i].best>s.pl[b].best?i:b);rec.push(['Longest win streak',plural(s.pl[run].best,'win'),esc(name(run))]);
+  let mg=null,bz=null;for(const [t,d] of s.days){if(!bz||d.n>bz[1].n)bz=[t,d];for(const id in d.who)if(!mg||d.who[id]>mg[1])mg=[id,d.who[id],t]}
+  rec.push(['Most games in one session',mg[1],esc(name(mg[0]))+', '+day(mg[2])]);if(!single)rec.push(['Busiest session',plural(bz[1].n,'game'),day(bz[0],{weekday:'long',day:'numeric',month:'long'})]);
+  rec.push(['Most common score',s.score[0],plural(s.score[1],'game')]);
+
+  box.innerHTML=`<div class="st-top"><div class="mat st-court"><div class="hf"><b>${fmt(n)}</b>${n===1?'game':'games'} played</div><div class="net"></div><div class="hf"><b>${fmt(s.pts)}</b>points played</div></div>
+    <div class="big">${tiles.map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')}</div></div>
+  <div class="st-grid">${leaders(s.pl)}${trends}
+    ${block('Winning margin','How many points games are won by',chart(mr,'Games by winning margin')+asTable('m',['Won by','Games'],mr.map(r=>[r.l+' points',r.v])))}
+    ${br.length?block('Club levels','Players at each rating today',chart(br,'Players by rating')+asTable('r',['Rating','Players'],br.map(r=>[r.f.slice(6),r.v]))):''}
+    ${block('When we play',`Busiest: ${DN[hot[0]]}s, ${hr(+hot[1])} to ${hr(+hot[1]+1)}`,heat+asTable('h',['Day and hour','Games'],dy.flatMap(d=>hrs.filter(h=>s.heat[d+'|'+h]).map(h=>[DN[d]+' '+hr(h),s.heat[d+'|'+h]]))))}
+    ${block('Courts','Games on each court',chart(cr,'Games by court')+asTable('c',['Court','Games'],cr.map(r=>[r.f,r.v])))}
+    ${block('Best partnerships','Most wins over losses together',list(prs.map(p=>[both(p.ids),p.w+'-'+p.l]),'No pair has won together twice yet.'))}
+    ${block('Rivalries','Players who meet across the net most',list(riv.map(o=>[esc(name(o.a))+' v '+esc(name(o.b)),o.x+'-'+o.y]),'Nobody has faced the same player twice yet.'))}
+    ${block('Records',stP==='last'?'From the last session':stP==='30'?'From the last 30 days':'All time',list(rec,''),'st-rec')}</div>`;
+  open.forEach(k=>{const d=box.querySelector(`details[data-k="${k}"]`);if(d)d.open=true});
+  if(foc){const f=$(foc);if(f)f.focus({preventScroll:true})}}
+
 /* ---------- events ---------- */
 function backupText(){return JSON.stringify({app:'smart-badminton',saved:new Date().toISOString(),state:S,games})}
 const acts={
@@ -627,6 +814,8 @@ const acts={
   saveEdit(){const p=P(selId);if(!p)return;const n=$('#eName').value.trim(),er=$('#eR'),r=er?parseFloat(er.value):NaN;if(n)p.name=n;if(isFinite(r)&&Math.round(r)!==Math.round(p.r))p.r=r;commit();toast('Saved')},
   delP(){if(onCourt().has(selId)){toast('Take them off court first');return}delete S.players[selId];selId=null;commit();toast('Player deleted')},
   undo:b=>undo(b.dataset.id),
+  stP:b=>{stP=b.dataset.v;render()},
+  stM:b=>{stM=b.dataset.v;render()},
   async resetRatings(){for(const p of Object.values(S.players)){Object.assign(p,{r:1500,g:0,w:0,l:0,sg:0,settled:false})}S.courts=S.courts.map(()=>null);S.pairs={};S.opps={};S.sessionStart=Date.now();
     if(await commit()&&await clearGames())toast('Ratings reset and results cleared')},
   async wipe(){if($('#wipeTxt').value.trim().toUpperCase()!=='DELETE'){toast('Type DELETE in the box first');return}
@@ -640,13 +829,19 @@ const acts={
     if(sb)for(let i=0;i<gs.length;i+=200){const {error}=await sb.from('games').upsert(gs.slice(i,i+200).map(g=>({id:g.id,t:g.t,data:g})));if(error){toast('Games restore failed: '+error.message);return}}
     if(sb)await loadGames();toast('Backup restored')}
 };
-const VIEW_OK=new Set(['auth','view','closeView','dlBk','copyBk']);
+const VIEW_OK=new Set(['auth','view','closeView','dlBk','copyBk','stP','stM']);
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;render();return}
   const b=e.target.closest('[data-act]');if(!b)return;
   if(!canEdit&&!VIEW_OK.has(b.dataset.act))return;
   if(b.hasAttribute('data-confirm')&&!b.dataset.armed){b.dataset.armed='1';b.dataset.lbl=b.textContent;b.textContent='Tap again to confirm';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=b.dataset.lbl}},4000);return}
   const f=acts[b.dataset.act];if(f)f(b)});
+/* Chart readout: hover with a mouse, tap on a touchscreen */
+document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]'),t=$('#tip');t.classList.toggle('hide',!el);if(!el)return;
+  const [v,l]=el.dataset.tip.split('|');t.textContent='';const b=document.createElement('b');b.textContent=v;t.append(b,l||'');
+  const r=(el.querySelector('u')||el).getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;
+  t.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';t.style.top=(r.top-h-8<8?r.bottom+8:r.top-h-8)+'px'});
+document.addEventListener('scroll',()=>$('#tip').classList.add('hide'),{capture:true,passive:true});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('tr[data-act]')){e.preventDefault();e.target.click()}});
 document.addEventListener('input',e=>{const t=e.target;
   if(t.classList.contains('sc')){const c=+t.dataset.c,ct=S.courts[c];if(!ct)return;if(!draft[c]||draft[c].t!==ct.t)draft[c]={t:ct.t};t.value=t.value.replace(/\D/g,'').slice(0,2);draft[c][t.dataset.s]=t.value}
